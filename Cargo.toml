@@ -1,0 +1,27 @@
+[package]
+name = "relogio-sp"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_Graphics_Gdi",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Shell",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Threading",
+  "Win32_System_Registry",
+  "Win32_Globalization",
+  "Win32_System_SystemInformation",
+  "Win32_System_Time",
+  "Win32_Security",
+] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"
+codegen-units = 1
